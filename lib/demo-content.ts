@@ -1,0 +1,43 @@
+export const demoSchool = {
+  school_name: 'SMA Bina Generasi Bangsa', short_name: 'SMA BGB',
+  tagline: 'Membentuk generasi cerdas, berkarakter, kreatif, dan siap menghadapi masa depan.',
+  hero_image: 'uploads/demo/school-campus.svg', logo: 'assets/logo-sma-bina-generasi-bangsa.png',
+  profile: 'SMA Bina Generasi Bangsa (SMA BGB) merupakan sekolah menengah atas dalam skenario demonstrasi CMS yang berlokasi di Tangerang Selatan, Banten. Sekolah menghadirkan lingkungan belajar yang mendorong peserta didik untuk berkembang secara akademik, membangun karakter, serta mengasah kreativitas dan keterampilan abad ke-21.\n\nMelalui pembelajaran aktif, kegiatan kolaboratif, dan pendampingan guru, setiap peserta didik didorong untuk mengenali potensi diri, berani berkarya, dan siap menghadapi tantangan masa depan.',
+  history: 'SMA Bina Generasi Bangsa dalam skenario tugas ini berdiri pada tahun 2008 dengan semangat menyediakan pendidikan menengah yang berkualitas dan berorientasi pada pembentukan karakter. Pada masa awal, kegiatan belajar didukung ruang kelas dan perpustakaan sederhana.\n\nSeiring perkembangannya, sekolah melengkapi sarana pembelajaran dengan laboratorium sains, laboratorium komputer, perpustakaan, serta ruang kegiatan siswa. Sekolah juga mengembangkan pembelajaran berbasis proyek dan literasi digital agar peserta didik terbiasa berpikir kritis, kreatif, dan kolaboratif.\n\nKini SMA BGB digambarkan sebagai komunitas belajar yang terus bertumbuh melalui kolaborasi sekolah, keluarga, dan masyarakat.',
+  vision: 'Terwujudnya lulusan yang berkarakter, unggul dalam prestasi, adaptif terhadap perkembangan teknologi, serta memiliki kepedulian sosial dan lingkungan.',
+  mission: ['Menyelenggarakan pembelajaran aktif, kreatif, efektif, dan menyenangkan yang berpusat pada peserta didik.','Menanamkan nilai kejujuran, disiplin, tanggung jawab, dan rasa hormat.','Mengembangkan potensi akademik dan nonakademik melalui kegiatan intrakurikuler dan ekstrakurikuler.','Meningkatkan literasi, numerasi, berpikir kritis, kreativitas, dan kecakapan digital.','Membangun budaya sekolah yang aman, inklusif, sehat, bersih, dan ramah lingkungan.','Memperkuat kerja sama antara sekolah, orang tua, alumni, dan masyarakat.'],
+  address: 'Jl. Pendidikan Raya No. 18, Tangerang Selatan, Banten', phone: '(021) 5550-2028', email: 'info@smabgb.sch.id', founded_year: 2008, total_students: 864,
+  principal_name: 'Dr. Ahmad Pratama, M.Pd.', principal_photo: 'uploads/demo/teacher-01.svg',
+  principal_message: 'Selamat datang di SMA Bina Generasi Bangsa. Kami percaya setiap peserta didik memiliki potensi untuk berkembang. Melalui pembelajaran yang bermakna, lingkungan yang aman, serta kolaborasi antara sekolah dan keluarga, kami mendampingi generasi muda agar tumbuh menjadi pribadi berilmu, berkarakter, mandiri, dan peduli.'
+};
+export const demoNews = [
+ {id:'dn1',title:'SMA BGB Gelar Pekan Literasi dan Kreativitas Siswa',slug:'pekan-literasi-kreativitas',excerpt:'Rangkaian kegiatan literasi, pameran karya, dan diskusi inspiratif untuk menumbuhkan budaya belajar.',published_at:'2026-11-20T08:00:00+07:00',cover_image:'uploads/demo/hero-1.svg'},
+ {id:'dn2',title:'Tim Robotika Raih Penghargaan pada Kompetisi Pelajar',slug:'tim-robotika-raih-penghargaan',excerpt:'Ketekunan dan kolaborasi siswa membuahkan hasil membanggakan dalam kompetisi inovasi tingkat regional.',published_at:'2026-11-12T08:00:00+07:00',cover_image:'uploads/demo/program-2.svg'},
+ {id:'dn3',title:'Pembelajaran Berbasis Proyek Hadirkan Karya Inovatif',slug:'pembelajaran-berbasis-proyek',excerpt:'Peserta didik mempresentasikan hasil proyek lintas mata pelajaran yang mengangkat isu lingkungan.',published_at:'2026-10-28T08:00:00+07:00',cover_image:'uploads/demo/gallery-1.svg'}
+];
+export const demoAnnouncements = [
+ {id:'da1',title:'Informasi Pendaftaran Peserta Didik Baru Tahun Ajaran 2027/2028',published_at:'2026-12-02T08:00:00+07:00'},
+ {id:'da2',title:'Jadwal Pengambilan Rapor Semester Ganjil',published_at:'2026-11-25T08:00:00+07:00'},
+ {id:'da3',title:'Libur Akhir Semester dan Persiapan Semester Genap',published_at:'2026-11-18T08:00:00+07:00'}
+];
+export const demoEvents = [
+ {id:'de1',title:'Hari Pertama Semester Genap',start_at:'2027-01-04T08:00:00+07:00',location:'Lapangan Utama'},
+ {id:'de2',title:'Pameran Karya dan Inovasi Siswa',start_at:'2027-01-15T09:00:00+07:00',location:'Aula Sekolah'},
+ {id:'de3',title:'Seminar Literasi Digital',start_at:'2027-02-05T09:00:00+07:00',location:'Auditorium'},
+ {id:'de4',title:'Festival Seni dan Budaya Sekolah',start_at:'2027-02-19T08:00:00+07:00',location:'Area Sekolah'}
+];
+export const demoTeachers = [
+ ...['Ahmad Pratama','Siti Rahmawati','Budi Santoso','Dimas Prakoso','Ayu Lestari','Nadia Putri','Rizky Firmansyah','Maya Anggraini'].map((name,i)=>({id:`dt${i+1}`,name,position:['Kepala Sekolah','Wakil Kepala Sekolah','Guru Matematika','Guru Informatika','Guru Bahasa Indonesia','Guru Biologi','Guru Bahasa Inggris','Guru Seni Budaya'][i],subject:['Manajemen Sekolah','Kurikulum','Matematika','Informatika','Bahasa Indonesia','Biologi','Bahasa Inggris','Seni Budaya'][i],photo:`uploads/demo/teacher-${String(i+1).padStart(2,'0')}.svg`}))
+];
+export const demoSections:Record<string,any[]> = {
+ guru:demoTeachers,
+ pengumuman:demoAnnouncements.map(x=>({...x,description:'Informasi resmi sekolah untuk peserta didik dan orang tua. Silakan menghubungi tata usaha apabila membutuhkan keterangan lebih lanjut.'})),
+ agenda:demoEvents.map(x=>({...x,description:'Kegiatan sekolah untuk mendukung pembelajaran, kreativitas, dan kebersamaan seluruh warga sekolah.'})),
+ prestasi:[{id:'p1',name:'Juara 1 Kompetisi Robotika Pelajar',title:'Juara 1 Kompetisi Robotika Pelajar',year:'2026',description:'Prestasi tim siswa dalam bidang inovasi dan teknologi.',photo:'uploads/demo/program-2.svg'},{id:'p2',name:'Finalis Olimpiade Sains tingkat Kota',title:'Finalis Olimpiade Sains tingkat Kota',year:'2026',description:'Capaian peserta didik dalam bidang akademik.',photo:'uploads/demo/extra-3.svg'},{id:'p3',name:'Juara Festival Seni Pelajar',title:'Juara Festival Seni Pelajar',year:'2025',description:'Apresiasi kreativitas siswa dalam bidang seni.',photo:'uploads/demo/extra-5.svg'}],
+ fasilitas:['Ruang Kelas','Perpustakaan','Laboratorium Komputer','Laboratorium Sains','Aula Serbaguna','Lapangan Olahraga','Ruang Seni','Kantin Sehat'].map((name,i)=>({id:`f${i}`,name,title:name,slug:`fasilitas-${i+1}`,short_description:'Fasilitas pendukung kegiatan belajar dan pengembangan potensi peserta didik.',description:'Sarana sekolah yang dirancang untuk mendukung kegiatan pembelajaran, kolaborasi, dan pengembangan minat bakat.',main_image:`uploads/demo/facility-${i+1}.svg`})),
+ ekstrakurikuler:['Pramuka','Paskibra','Basket','Futsal','Coding & Robotika','Paduan Suara','Seni Tari','Jurnalistik'].map((name,i)=>({id:`x${i}`,name,title:name,slug:`${name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`,short_description:'Wadah pengembangan minat, bakat, kepemimpinan, dan kerja sama.',description:'Kegiatan ekstrakurikuler dilaksanakan secara terarah dengan pendampingan pembina untuk mengembangkan potensi peserta didik.',main_image:`uploads/demo/extra-${i+1}.svg`})),
+ program:['Penguatan Literasi','Kelas Digital','Projek Kepedulian Lingkungan'].map((name,i)=>({id:`pr${i}`,name,title:name,description:'Program pengembangan kompetensi dan karakter peserta didik.',photo:`uploads/demo/program-${i+1}.svg`})),
+ galeri:[{id:'g1',name:'Kegiatan Pembelajaran',title:'Kegiatan Pembelajaran',slug:'kegiatan-pembelajaran',short_description:'Dokumentasi suasana belajar dan aktivitas kelas.',main_image:'uploads/demo/gallery-1.svg'},{id:'g2',name:'Kegiatan dan Acara Sekolah',title:'Kegiatan dan Acara Sekolah',slug:'kegiatan-sekolah',short_description:'Momen kegiatan bersama warga sekolah.',main_image:'uploads/demo/gallery-2.svg'},{id:'g3',name:'Lingkungan Sekolah',title:'Lingkungan Sekolah',slug:'lingkungan-sekolah',short_description:'Sudut dan fasilitas lingkungan sekolah.',main_image:'uploads/demo/school-campus.svg'}],
+ dokumen:[{id:'d1',name:'Kalender Akademik 2026/2027',title:'Kalender Akademik 2026/2027',description:'Informasi agenda akademik dan kegiatan sekolah tahun ajaran 2026/2027.'},{id:'d2',name:'Panduan Tata Tertib Peserta Didik',title:'Panduan Tata Tertib Peserta Didik',description:'Ringkasan tata tertib dan budaya positif di lingkungan sekolah.'},{id:'d3',name:'Profil Sekolah',title:'Profil Sekolah',description:'Dokumen pengenalan SMA Bina Generasi Bangsa.'}]
+};
+export const demoGalleryImages=['uploads/demo/gallery-1.svg','uploads/demo/gallery-2.svg','uploads/demo/hero-1.svg','uploads/demo/hero-2.svg','uploads/demo/facility-1.svg','uploads/demo/program-1.svg'];
