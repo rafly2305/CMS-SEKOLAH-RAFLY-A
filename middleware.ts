@@ -1,5 +1,32 @@
-import {createServerClient,type CookieOptions} from '@supabase/ssr';import {NextResponse,type NextRequest} from 'next/server';
-export async function middleware(req:NextRequest){let res=NextResponse.next({request:req});
-const s=createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,{cookies:{getAll:()=>req.cookies.getAll(),setAll:(l:{name:string,value:string,options:CookieOptions}[])=>{l.forEach(x=>req.cookies.set(x.name,x.value));res=NextResponse.next({request:req});l.forEach(x=>res.cookies.set(x.name,x.value,x.options))}}});
-const {data}=await s.auth.getUser();return data.user?res:NextResponse.redirect(new URL('/login',req.url))}
-export const config={matcher:['/admin/:path*']};
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+
+export async function middleware(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return NextResponse.redirect(new URL('/login?config=missing', request.url));
+
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll(cookiesToSet: { name: string; value: string; options: CookieOptions }[]) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) {
+    const loginUrl = new URL('/login', request.url);
+    loginUrl.searchParams.set('reason', 'session');
+    const redirectResponse = NextResponse.redirect(loginUrl);
+    response.cookies.getAll().forEach(cookie => redirectResponse.cookies.set(cookie));
+    return redirectResponse;
+  }
+  return response;
+}
+
+export const config = { matcher: ['/admin/:path*'] };

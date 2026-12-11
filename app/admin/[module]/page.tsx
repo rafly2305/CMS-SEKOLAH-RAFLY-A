@@ -2,6 +2,7 @@ import {notFound,redirect} from 'next/navigation';
 import {staff} from '@/lib/supabase';
 import {modules,superOnly,relations,type Field} from '@/lib/modules';
 import {Submit,FileInput} from '@/components/ui';
+import AdminShell from '@/components/admin-shell';
 
 const stored=(u:string)=>{const m=u.match(/\/object\/public\/(school-images|school-documents)\/(.+)$/);return m?{b:m[1],p:decodeURIComponent(m[2])}:null};
 const types:Record<string,string>={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
@@ -77,6 +78,7 @@ export default async function P({params,searchParams}:{params:Promise<{module:st
   if(!fields)notFound();
   const {s,role}=await staff();
   if(!role)redirect('/login');
+  const {data:{user}}=await s.auth.getUser();
   if(role!=='Super Admin'&&superOnly.includes(m))return <main className="container py-4"><p className="alert alert-danger">Khusus Super Admin.</p><a href="/admin/dashboard">Kembali ke dashboard</a></main>;
   if(role!=='Super Admin'&&!contentModules.includes(m))return <main className="container py-4"><p className="alert alert-danger">Akses tidak diizinkan.</p></main>;
   const options:Record<string,{id:number,title?:string,name?:string}[]>={};
@@ -85,10 +87,9 @@ export default async function P({params,searchParams}:{params:Promise<{module:st
   const currentId=q.edit??(m==='school_settings'?'1':undefined);
   const cur=data?.find(x=>String(x.id)===currentId);
   const visible=(data??[]).filter(x=>String(x.title??x.name??x.school_name??x.caption??x.alt_text??'').toLowerCase().includes((q.cari??'').toLowerCase()));
-  return <main className="container-fluid py-3">
-    <nav className="d-flex flex-wrap align-items-center gap-2 mb-3"><a href="/admin/dashboard">Dashboard</a>{contentModules.map(k=><a key={k} href={'/admin/'+k}>{k.replaceAll('_',' ')}</a>)}{role==='Super Admin'&&<a href="/admin/school_settings">Pengaturan</a>}<form action={logout} className="ms-auto"><button className="btn btn-sm btn-outline-danger">Logout</button></form></nav>
-    <h1 className="h3">{m.replaceAll('_',' ')}</h1>
-    {q.ok&&<p className="alert alert-success">{q.ok}</p>}{q.error&&<p className="alert alert-danger">{q.error}</p>}{error&&<p className="alert alert-warning">Data belum dapat dimuat. Periksa izin database.</p>}
+  return <AdminShell role={role} userName={user?.email?.split('@')[0]} logoutAction={logout}><main className="admin-module-page">
+    <div className="admin-page-heading"><div><span className="admin-eyebrow">PENGELOLAAN WEBSITE</span><h1>{m.replaceAll('_',' ')}</h1><p>Tambah, perbarui, cari, dan kelola data {m.replaceAll('_',' ')}.</p></div><span className="admin-date-chip">{role}</span></div>
+    {q.ok&&<p className="alert alert-success">{q.ok}</p>}{q.error&&<p className="alert alert-danger">{q.error}</p>}{error&&<p className="alert alert-warning">Data belum dapat dimuat. Periksa izin database dan kebijakan RLS Supabase.</p>}
     <form action={mutate} key={q.edit??(m==='school_settings'?'settings':'new')} className="card card-body mb-3" encType="multipart/form-data">
       <input type="hidden" name="_m" value={m}/><input type="hidden" name="_id" value={cur?.id??''}/>
       {fields.map(([n,t,req])=>{
@@ -103,5 +104,5 @@ export default async function P({params,searchParams}:{params:Promise<{module:st
     <form className="mb-2"><input name="cari" defaultValue={q.cari} placeholder="Cari data" className="form-control"/></form>
     {!visible.length&&<p>Belum ada data.</p>}
     {visible.map(x=><div key={x.id} className="d-flex flex-wrap align-items-center gap-2 border-bottom py-2"><span className="me-auto">{x.title??x.name??x.school_name??x.caption??x.alt_text??('#'+x.id)}</span><a href={'?edit='+x.id}>Edit</a>{m!=='school_settings'&&<form action={mutate}><input type="hidden" name="_m" value={m}/><input type="hidden" name="_id" value={x.id}/><Submit del label="Hapus" confirmText="Hapus data ini?"/></form>}</div>)}
-  </main>;
+  </main></AdminShell>;
 }

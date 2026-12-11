@@ -1,46 +1,75 @@
 # EduSchool Next.js + Supabase
 
-Project menggunakan Next.js 15, React 19, TypeScript, Supabase Auth, Postgres, dan Supabase Storage. Deployment target: Vercel.
+Project ini menggunakan Next.js 15, React 19, TypeScript, Supabase Auth/PostgreSQL/Storage, dan siap dikonfigurasi untuk Vercel.
+
+## Persiapan Supabase
+
+1. Buat project Supabase.
+2. Jalankan SQL berurutan: `001_schema.sql`, `002_seed.sql`, `003_first_admin.sql` (setelah mengganti email), `004_security_audit.sql`, `005_demo_school_content.sql`, lalu `006_auth_role_diagnostics.sql`.
+3. Buat akun di **Authentication → Users**. Nonaktifkan public sign-up jika pendaftaran akun tidak diperlukan.
+4. Untuk akun pertama, ubah email pada `003_first_admin.sql` menjadi email akun Auth yang benar, lalu jalankan. SQL ini memasangkan `auth.users.id` ke `public.users.auth_id` dengan role Super Admin.
+5. Untuk Editor, buat akun melalui Authentication → Users, lalu masukkan pasangan ke `public.users` dengan `role_id` milik role `Editor`. Contoh SQL:
+   ```sql
+   insert into public.users(role_id, username, name, email, auth_id)
+   select r.id, 'editor-sekolah', 'Editor Sekolah', a.email, a.id
+   from auth.users a
+   cross join public.roles r
+   where lower(a.email) = lower('EMAIL_EDITOR_AUTH')
+     and r.name = 'Editor'
+     and not exists (select 1 from public.users u where u.auth_id = a.id);
+   ```
+6. Jalankan query diagnostik di bagian bawah `006_auth_role_diagnostics.sql`. Pastikan akun yang dipakai berstatus `OK`, role `Super Admin` atau `Editor`, dan `is_active = 1`.
+7. Buat bucket Storage `school-images` dan `school-documents` sesuai definisi pada SQL schema/security audit. Bucket dokumen sekolah sebaiknya mengikuti kebijakan akses yang telah ditetapkan.
+
+## Environment variable
+
+Salin `.env.example` menjadi `.env.local` dan isi:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (atau publishable key Supabase yang kompatibel)
+
+Jangan gunakan `service_role` key pada browser, variabel `NEXT_PUBLIC_*`, atau source code.
 
 ## Menjalankan lokal
 
-1. Buat project Supabase.
-2. Jalankan SQL di `supabase/001_schema.sql`, lalu `002_seed.sql`.
-3. Buat akun admin melalui **Authentication → Users** dan matikan public sign-up jika pendaftaran akun tidak dibutuhkan.
-4. Ganti email contoh pada `supabase/003_first_admin.sql` dengan email akun admin, lalu jalankan SQL tersebut.
-5. Jalankan `supabase/004_security_audit.sql` untuk kebijakan akses sensitif, Storage, dan activity log.
-6. Salin `.env.example` menjadi `.env.local`, lalu isi:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-7. Jalankan `npm ci`, kemudian `npm run dev`.
-8. Buka `/login` untuk masuk ke dashboard.
+```bash
+npm ci
+npm run dev
+```
 
-Jangan pernah menaruh `service_role` key di environment variable `NEXT_PUBLIC_*` atau di browser. Project ini menggunakan anon/publishable key dan RLS untuk operasi aplikasi.
+Buka `/login`. Login dilakukan melalui Supabase `signInWithPassword`, role dibaca melalui RPC `my_role()`, dan sesi disimpan melalui cookie `@supabase/ssr`.
 
-## Deployment Vercel
+## Build dan deployment Vercel
 
-1. Push project ke GitHub.
-2. Import repository di Vercel.
-3. Isi dua environment variable Supabase yang sama pada Vercel.
-4. Deploy. Pastikan URL Vercel sudah ditambahkan pada Supabase Auth → URL Configuration (Site URL dan Redirect URLs) sesuai domain deployment.
+```bash
+npm run typecheck
+npm run build
+```
 
-## Fitur yang tersedia
+Tambahkan kedua environment variable di Vercel (Production/Preview/Development sesuai kebutuhan). Tambahkan domain deployment ke Supabase Authentication → URL Configuration. Pastikan URL redirect dan Site URL memakai domain yang benar.
 
-- Login admin melalui Supabase Auth.
-- Role Super Admin dan Editor melalui tabel `users` dan fungsi `my_role()`.
-- CRUD konten yang terdaftar di `lib/modules.ts`.
-- Upload gambar dan PDF ke bucket `school-images` dan `school-documents`.
-- Pengelolaan foto detail fasilitas, ekstrakurikuler, dan galeri.
-- Homepage dengan banner, berita, pengumuman, dan agenda.
-- Halaman publik untuk berita, profil/halaman CMS, guru, pengumuman, agenda, prestasi, fasilitas, ekstrakurikuler, program, galeri, dan dokumen.
-- Dashboard statistik ringkas dan activity log untuk Super Admin.
-- Halaman Super Admin untuk membaca pesan kontak dan menandai pesan sudah dibaca.
-- Halaman Super Admin untuk meninjau pendaftar PPDB, memperbarui status/catatan admin, dan membuka dokumen melalui signed URL.
+## Modul yang tersedia
 
-## Catatan batasan
+- Login Supabase dan role Super Admin/Editor.
+- Dashboard statistik konten, kunjungan, ringkasan publikasi, aktivitas terbaru, dan pintasan.
+- CRUD berita, kategori, halaman, banner, pengumuman, agenda, guru/staf, fasilitas, foto fasilitas, ekstrakurikuler, foto ekstrakurikuler, program, prestasi, album/foto galeri, testimoni, dokumen, dan pengaturan sekolah.
+- Super Admin: pesan masuk dan pendaftar PPDB.
+- Upload gambar JPG/PNG/WebP dan dokumen PDF melalui Supabase Storage.
+- Konten publik sekolah dan seed demonstrasi di `005_demo_school_content.sql`.
 
-- Form publik untuk mengirim pesan kontak dan pendaftaran PPDB belum dibuat; halaman admin hanya mengelola data yang sudah masuk ke tabel.
-- Manajemen akun admin/editor melalui Supabase Auth belum dibuat di dashboard. Pembuatan akun masih dilakukan melalui Supabase Authentication dan SQL `003_first_admin.sql`.
-- Dashboard grafik dan pengelolaan menu navigasi dinamis belum diimplementasikan.
-- Sebelum produksi, ganti seluruh seed/demo content dengan data resmi sekolah, periksa kembali kebijakan privasi, kontak, dokumen, dan kebijakan RLS pada project Supabase.
-- `004_security_audit.sql` disiapkan agar dapat diterapkan ulang untuk kebijakan dan trigger yang dikelolanya; tetap backup database sebelum perubahan SQL pada project aktif.
+## Pemeriksaan autentikasi jika gagal login
+
+1. Pastikan email/password akun Auth benar.
+2. Pastikan akun mempunyai baris `public.users` dengan `auth_id` sama dengan `auth.users.id`.
+3. Pastikan `role_id` menunjuk `public.roles.name` bernilai `Super Admin` atau `Editor`.
+4. Pastikan `is_active = 1`.
+5. Jalankan ulang `006_auth_role_diagnostics.sql` untuk memeriksa pasangan akun.
+6. Pastikan URL dan anon/publishable key sesuai project Supabase yang sama dengan database yang berisi tabel di atas.
+7. Jika mengubah URL/domain Vercel, periksa Supabase Auth URL Configuration dan cookie browser.
+
+## Batasan yang masih perlu dipahami
+
+- Dashboard hanya menampilkan angka dari tabel yang ada. Jika tabel kosong, angka menjadi 0. Jika query gagal, angka 0 disertai label bahwa data belum dapat dimuat.
+- Grafik kunjungan hanya memakai `visitor_statistics`. Tidak ada angka kunjungan demo yang disamarkan sebagai produksi.
+- Pesan masuk dan PPDB hanya dapat dikelola Super Admin. Form publik untuk membuat pesan/pendaftaran perlu diaktifkan/dibuat terpisah jika belum tersedia.
+- Manajemen akun Auth (buat/reset/nonaktifkan akun) tetap dilakukan melalui Supabase Dashboard; halaman CMS tidak mengubah sistem autentikasi.
+- Pengujian login end-to-end memerlukan kredensial dan project Supabase milik pemilik project. Kredensial tidak disertakan di arsip ini.
