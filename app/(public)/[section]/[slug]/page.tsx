@@ -1,0 +1,5 @@
+import {notFound} from 'next/navigation';import {db} from '@/lib/supabase';import {sections,src} from '@/lib/sections';
+const photos:Record<string,[string,string]>={fasilitas:['facility_images','facility_id'],ekstrakurikuler:['extracurricular_images','extracurricular_id'],galeri:['gallery_images','album_id']};
+export default async function P({params}:{params:Promise<{section:string,slug:string}>}){const {section,slug}=await params,c=sections[section];if(!c?.detail)notFound();const s=await db();
+const {data:x}=await s.from(c.table).select('*').eq('slug',slug).eq('status','published').maybeSingle();if(!x)notFound();const [t,k]=photos[section];const {data}=await s.from(t).select('*').eq(k,x.id).order('sort_order');
+return <main className="container py-4"><h1>{x.title??x.name}</h1><p>{x.description}</p><div className="row g-3">{data?.map(p=><img key={p.id} src={src(p.image)} alt={p.alt_text??p.caption??''} className="col-6 col-md-4" style={{aspectRatio:'4/3',objectFit:'cover'}}/>)}</div></main>}
