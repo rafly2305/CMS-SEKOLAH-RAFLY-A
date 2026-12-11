@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Ilustrasi kampus SMA Bina Generasi Bangsa</title><desc id="desc">Ilustrasi gedung sekolah modern dengan pepohonan dan halaman hijau.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7db7e8"/><stop offset="1" stop-color="#e7f2ff"/></linearGradient><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8f5"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#6ba6d8"/><stop offset="1" stop-color="#173d69"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1320" cy="150" r="82" fill="#ffd66b"/><path d="M0 620 Q300 540 600 625 T1200 600 T1600 630 V900 H0Z" fill="#78a96b"/><path d="M0 700 Q400 640 800 700 T1600 680 V900 H0Z" fill="#4d875b"/>
+<g opacity=".25" fill="#fff"><path d="M180 160h230v16H180zM220 190h160v12H220zM1050 260h260v15h-260z"/></g>
+<g transform="translate(300 250)"><path d="M-35 230 480 20 995 230v45H-35Z" fill="#173b67"/><path d="M0 260h925v360H0z" fill="url(#wall)"/><path d="M0 260h925v35H0z" fill="#c7d7e9"/><path d="M55 330h815v16H55z" fill="#173b67"/>
+<g fill="url(#glass)" stroke="#fff" stroke-width="12"><rect x="70" y="370" width="145" height="170"/><rect x="260" y="370" width="145" height="170"/><rect x="520" y="370" width="145" height="170"/><rect x="710" y="370" width="145" height="170"/></g>
+<path d="M425 620V390q0-30 30-30h20q30 0 30 30v230Z" fill="#173b67"/><path d="M385 620h160v18H385z" fill="#d9b45b"/><rect x="370" y="285" width="185" height="60" rx="8" fill="#0b2b55"/><text x="462" y="324" font-family="Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#fff">SMA BGB</text>
+<path d="M-30 620h985v24H-30z" fill="#b4c7dc"/></g>
+<g><path d="M150 620q-20-170 90-190 110 20 90 190Z" fill="#286345"/><path d="M190 640V520h22v120" fill="#74553b"/><path d="M1220 650q-20-190 100-220 120 30 100 220Z" fill="#286345"/><path d="M1290 670V530h24v140" fill="#74553b"/></g>
+<path d="M610 900 760 640h100l170 260Z" fill="#d7dce2"/><path d="M770 900 820 640h25l60 260Z" fill="#f6f7f8"/><g fill="#f6d36c"><circle cx="520" cy="760" r="9"/><circle cx="1080" cy="800" r="10"/><circle cx="430" cy="830" r="7"/></g>
+</svg>
